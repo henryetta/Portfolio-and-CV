@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osaruiyobo Giwa | HCI Researcher — Portfolio</title>
+<meta name="description" content="Portfolio of Osaruiyobo Giwa, HCI researcher designing technologies that bridge the intention–behaviour gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17181b; --muted: #5f636b; --line: #e6e3dc; --bg: #f8f6f1; --card: #ffffff;
+    --accent: #1f6f5c; --accent-2: #e0794a; --soft: #e8f1ed;
+    --t1: #e6f0ea; --t2: #fbeee4; --t3: #e8eef8; --t4: #f3ecf8; --t5: #fdf5dc; --t6: #e9f4f6; --t7: #f1efe9;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.6rem; }
+  .serif { font-family: "Fraunces", Georgia, serif; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+  nav .brand { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+  nav ul { list-style: none; display: flex; gap: 1.6rem; font-size: .92rem; align-items: center; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
+  nav .brand .short { display: none; }
+  @media (max-width: 600px) { nav .brand .full { display: none; } nav .brand .short { display: inline; } }
+  nav .cv { color: #fff; background: var(--ink); padding: .45rem .9rem; border-radius: 999px; }
+  nav .cv:hover { color: #fff; opacity: .85; }
+
+  /* HERO */
+  .hero { padding: 5rem 0 4rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3.5rem; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); }
+  .hero h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(2.6rem, 5.4vw, 4.3rem); line-height: 1.04; margin: 1rem 0 1.3rem; letter-spacing: -.01em; }
+  .hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .hero p.lede { font-size: 1.15rem; color: var(--muted); max-width: 560px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+  .btn { display: inline-block; padding: .75rem 1.25rem; border-radius: 999px; font-weight: 500; font-size: .95rem; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .portrait { position: relative; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #1f6f5c, #164c40); display: grid; place-items: center; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .initials { font-family: "Fraunces", serif; font-size: 6rem; color: rgba(255,255,255,.9); font-weight: 600; }
+  .portrait .note { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; font-size: .78rem; color: rgba(255,255,255,.75); text-align: center; }
+  .portrait-card { position: absolute; left: -1.6rem; bottom: 2rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.08); font-size: .85rem; }
+  .portrait-card b { display: block; font-size: .95rem; }
+  .hero-right { position: relative; }
+
+  /* STATS */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 1.6rem 1rem; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font-family: "Fraunces", serif; font-size: 2.2rem; font-weight: 600; color: var(--accent); line-height: 1; }
+  .stat .l { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+
+  section { padding: 5rem 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.6rem; flex-wrap: wrap; }
+  .section-head h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.7rem); line-height: 1.1; }
+  .section-head p { color: var(--muted); max-width: 460px; }
+
+  /* FRAMEWORK */
+  .framework { background: var(--ink); color: #eceae4; border-radius: 28px; padding: 3rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+  .framework .eyebrow { color: #8fd3bd; }
+  .framework .eyebrow::before { background: #8fd3bd; }
+  .framework h3 { font-family: "Fraunces", serif; font-size: 2rem; font-weight: 600; margin: .8rem 0 1rem; line-height: 1.15; }
+  .framework p { color: #b9b7b0; }
+  .framework svg { width: 100%; height: auto; }
+
+  /* FILTER */
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .filters button { font: inherit; font-size: .88rem; padding: .45rem .95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* PROJECTS */
+  .projects { display: grid; gap: 1.6rem; }
+  .project { display: grid; grid-template-columns: 1.05fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+  .project:hover { box-shadow: 0 18px 40px rgba(0,0,0,.07); transform: translateY(-2px); }
+  .project:nth-child(even) .thumb { order: 2; }
+  .project.hide { display: none; }
+  .thumb { position: relative; min-height: 340px; display: grid; place-items: center; overflow: hidden; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; z-index: 1; }
+  .thumb:hover img { transform: scale(1.04); }
+  .thumb img { object-fit: contain; padding: 1.4rem; background: #fff; }
+  .thumb img.fill { object-fit: cover; padding: 0; }
+  .fw-img { background: #fff; border-radius: 18px; padding: 1rem; }
+  .fw-img img { width: 100%; display: block; }
+  .thumb .ph { font-family: "Fraunces", serif; font-size: 1.9rem; font-weight: 600; color: rgba(23,24,27,.28); padding: 2rem; text-align: center; }
+  .thumb:hover { text-decoration: none; }
+  .project h3 a { color: var(--ink); }
+  .project h3 a:hover { color: var(--accent); text-decoration: none; }
+  .more { margin-top: 1.2rem; font-weight: 600; font-size: .95rem; }
+  .thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; pointer-events: none; background: #1e1e1e; }
+  .thumb .play { position: absolute; z-index: 2; width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; font-size: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1.2rem; }
+  .actions .more { margin-top: 0; }
+  .ext { font-weight: 600; font-size: .95rem; color: #a64f25; }
+  .pbody { padding: 2.4rem 2.4rem 2.2rem; display: flex; flex-direction: column; }
+  .ptags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+  .ptag { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--soft); padding: .25rem .6rem; border-radius: 6px; }
+  .ptag.alt { color: #a64f25; background: #fbeee4; }
+  .project h3 { font-family: "Fraunces", serif; font-size: 1.75rem; font-weight: 600; line-height: 1.15; margin-bottom: .7rem; }
+  .project .sum { color: var(--muted); margin-bottom: 1.2rem; }
+  .facts { display: grid; gap: .55rem; font-size: .92rem; margin-bottom: 1.3rem; }
+  .facts div { display: grid; grid-template-columns: 92px 1fr; gap: .8rem; }
+  .facts dt, .facts .k { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; padding-top: .15rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
+  .stack span { font-size: .8rem; border: 1px solid var(--line); border-radius: 6px; padding: .2rem .55rem; color: var(--muted); }
+  .outcome { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: .9rem; }
+  .outcome b { color: var(--accent); }
+
+  /* PUBLICATIONS */
+  .pubgrid { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
+  .pubgrid h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding-top: 1.1rem; }
+  .pub { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .pub .title { font-weight: 600; font-size: 1.02rem; }
+  .pub .title a { color: var(--ink); }
+  .pub .title a:hover { color: var(--accent); }
+  .pub .meta { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+  .pub .meta em { color: var(--ink); }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 600; padding: .12rem .5rem; border-radius: 4px; background: var(--soft); color: var(--accent); margin-left: .3rem; vertical-align: 1px; }
+  .badge.o { background: #fbeee4; color: #a64f25; }
+
+  /* ABOUT / EDU */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+  .about p { color: var(--muted); font-size: 1.05rem; }
+  .about p + p { margin-top: 1rem; }
+  .edu { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
+  .edu .item + .item { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+  .edu .when { font-size: .8rem; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+  .edu h4 { font-size: 1rem; margin: .2rem 0; }
+  .edu p { font-size: .9rem; color: var(--muted); }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+  .skill h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: .8rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chips span { font-size: .85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .6rem; }
+
+  /* CONTACT */
+  .contact { background: var(--accent); color: #fff; border-radius: 28px; padding: 3.5rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; }
+  .contact h2 { font-family: "Fraunces", serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; line-height: 1.1; }
+  .contact p { color: rgba(255,255,255,.8); margin-top: .8rem; }
+  .contact .links { display: grid; gap: .7rem; }
+  .contact .links a { display: flex; justify-content: space-between; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: .9rem 1.1rem; }
+  .contact .links a:hover { background: rgba(255,255,255,.18); text-decoration: none; }
+  footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .framework, .project, .about, .contact, .pubgrid { grid-template-columns: 1fr; }
+    .project:nth-child(even) .thumb { order: 0; }
+    .hero-right { max-width: 360px; }
+    .portrait-card { left: 1rem; }
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .skills { grid-template-columns: 1fr; }
+    .thumb { min-height: 240px; }
+    .pbody { padding: 1.8rem; }
+    .framework, .contact { padding: 2rem; }
+    nav ul li.hide-sm { display: none; }
+    .pubgrid h4 { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="full">Osaruiyobo Giwa</span><span class="short">O. Giwa</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#framework">Framework</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a class="cv" href="Osaruiyobo_Giwa_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">HCI Researcher · DGIST</div>
+      <h1>Designing technology that turns <em>intention</em> into <em>action</em>.</h1>
+      <p class="lede">I build and evaluate interactive systems that help people do what they already intend to do: comment more kindly, sit less and recycle properly.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#work">View my work</a>
+        <a class="btn" href="Osaruiyobo_Giwa_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=0jKSSDMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="portrait">
+        <!-- To add your photo: upload photo.jpg to the repository and replace the next line with <img src="photo.jpg" alt="Osaruiyobo Giwa"> -->
+        <span class="initials">OG</span>
+      </div>
+      <div class="portrait-card"><b>Integrated M.S.–Ph.D.</b>Human–Computer Interaction<br>DGIST · Feb 2027</div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">2</div><div class="l">Journal articles</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">Conference papers &amp; posters</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Korean patent application</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Systems built &amp; deployed</div></div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="behaviour">Behaviour change</button>
+        <button data-f="ai">AI &amp; UI</button>
+        <button data-f="hardware">Hardware</button>
+      </div>
+    </div>
+
+    <div class="projects">
+
+      <!-- GrowthForest -->
+      <article class="project" data-cat="behaviour">
+        <a class="thumb" href="projects/growthforest.html" style="background:var(--t1)"><iframe loading="lazy" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2F3dvsGE8z7uwimEP2wnWmi6%2FUntitled%3Fnode-id%3D1-3%26starting-point-node-id%3D1%253A3" title="GrowthForest prototype"></iframe><span class="ph">GrowthForest</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Online civility</span><span class="ptag alt">Field deployment</span></div>
+          <h3><a href="projects/growthforest.html">GrowthForest (Virtual Tree)</a></h3>
+          <p class="sum">A browser extension for Instagram and X that shows the cumulative consequences of a user's commenting behaviour as a tree that grows over time.</p>
+          <div class="facts">
+            <div><span class="k">Barriers</span><span>Distance from effect + Lack of knowledge or awareness</span></div>
+            <div><span class="k">Study</span><span>Seven-week field deployment</span></div>
+          </div>
+          <div class="stack"><span>Browser extension</span><span>Instagram</span><span>X</span><span>Data visualisation</span></div>
+          <div class="actions"><a class="more" href="projects/growthforest.html">View case study →</a><a class="ext" href="https://www.figma.com/proto/3dvsGE8z7uwimEP2wnWmi6/Untitled?node-id=1-3&amp;starting-point-node-id=1%3A3" target="_blank" rel="noopener">Try the demo ↗</a></div>
+        </div>
+      </article>
+
+      <!-- BuddyMove -->
+      <article class="project" data-cat="behaviour">
+        <a class="thumb" href="projects/buddymove.html" style="background:var(--t2)"><img src="images/buddymove/cover.png" alt="BuddyMove app screens"><span class="ph">BuddyMove</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Sedentary behaviour</span><span class="ptag alt">Deployed on Google Play</span></div>
+          <h3><a href="projects/buddymove.html">BuddyMove</a></h3>
+          <p class="sum">A proximity-aware mobile system that detects prolonged sitting and matches nearby peers for activity breaks. A field study compared manual invitations with algorithmic matching.</p>
+          <div class="facts">
+            <div><span class="k">Barriers</span><span>Distance from effect + Perception of inconvenience</span></div>
+            <div><span class="k">Study</span><span>Field study in research environments</span></div>
+          </div>
+          <div class="stack"><span>Flutter</span><span>Android</span><span>Laravel</span><span>MariaDB</span></div>
+          <div class="outcome"><b>Under review:</b> <em>Sedentary Scholars</em>, PERSUASIVE 2027</div>
+          <div class="actions"><a class="more" href="projects/buddymove.html">View case study →</a><a class="ext" href="https://play.google.com/store/apps/details?id=com.buddymove.buddymoveapp" target="_blank" rel="noopener">Get it on Google Play ↗</a></div>
+        </div>
+      </article>
+
+      <!-- PET Label Remover -->
+      <article class="project" data-cat="behaviour hardware">
+        <a class="thumb" href="projects/pet-label-remover.html" style="background:var(--t3)"><img src="images/pet-label-remover/cover.png" alt="CAD model of the PET Bottle Label Remover"><span class="ph">PET Bottle Label Remover</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Recycling</span><span class="ptag alt">Patent application</span></div>
+          <h3><a href="projects/pet-label-remover.html">PET Bottle Label Remover</a></h3>
+          <p class="sum">A 3D-printed, 1,300 mm recycling-station device that removes labels from 500 ml PET bottles, so preparing bottles for recycling takes less effort. Deployed in a field study at two DGIST campus recycling stations.</p>
+          <div class="facts">
+            <div><span class="k">Barriers</span><span>Lack of knowledge or awareness + Perception of inconvenience</span></div>
+            <div><span class="k">Study</span><span>Campus field deployment with bin audits</span></div>
+          </div>
+          <div class="stack"><span>CAD</span><span>3D printing</span><span>Mechanical design</span></div>
+          <div class="outcome"><b>Patent:</b> KR 10-2026-0137814 A (Application No. 10-2026-0164238)</div>
+          <a class="more" href="projects/pet-label-remover.html">View case study →</a>
+        </div>
+      </article>
+
+      <!-- LocaSort -->
+      <article class="project" data-cat="behaviour ai">
+        <a class="thumb" href="projects/locasort.html" style="background:var(--t5)"><img src="https://img.youtube.com/vi/HjfxS0R5iFU/maxresdefault.jpg" alt="LocaSort demo" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/HjfxS0R5iFU/hqdefault.jpg'"><span class="play">▶</span><span class="ph">LocaSort</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Recycling</span><span class="ptag alt">Generative AI</span></div>
+          <h3><a href="projects/locasort.html">LocaSort</a></h3>
+          <p class="sum">A location-aware generator that retrieves local waste-sorting rules and turns them into grounded, category-specific visual guides for PET, paper and food waste.</p>
+          <div class="facts">
+            <div><span class="k">Focus</span><span>Source-grounded generation for circular resource recovery</span></div>
+          </div>
+          <div class="stack"><span>LLMs</span><span>Retrieval</span><span>Image generation</span></div>
+          <div class="outcome"><b>Poster:</b> WRE 2026, University of Seoul</div>
+          <div class="actions"><a class="more" href="projects/locasort.html">View case study →</a><a class="ext" href="https://www.youtube.com/watch?v=HjfxS0R5iFU" target="_blank" rel="noopener">Watch the demo ↗</a></div>
+        </div>
+      </article>
+
+      <!-- VR AV Onboarding -->
+      <article class="project" data-cat="ai">
+        <a class="thumb" href="projects/av-onboarding-vr.html" style="background:var(--t4)"><img class="fill" src="images/av-onboarding-vr/cover.png" alt="Passenger view inside the VR driving simulation"><span class="ph">Conversational AV Onboarding in VR</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Autonomous vehicles</span><span class="ptag alt">Virtual reality</span></div>
+          <h3><a href="projects/av-onboarding-vr.html">Conversational AV Onboarding in VR</a></h3>
+          <p class="sum">A VR autonomous-driving simulation with a real-time conversational assistant that explains what the car is doing to first-time passengers. User studies compared no assistant, one-way voice updates and two-way conversational onboarding.</p>
+          <div class="facts">
+            <div><span class="k">Focus</span><span>Trust and anxiety calibration for first-time passengers</span></div>
+          </div>
+          <div class="stack"><span>Unity</span><span>VR</span><span>Python</span><span>Socket.IO</span><span>LiveKit</span></div>
+          <div class="outcome"><b>Accepted:</b> ICEIC 2027 · <b>Published:</b> HCI Korea 2025 (pilot study)</div>
+          <a class="more" href="projects/av-onboarding-vr.html">View case study →</a>
+        </div>
+      </article>
+
+
+      <!-- Rubric -->
+      <article class="project" data-cat="behaviour">
+        <a class="thumb" href="projects/ibb-rubric.html" style="background:var(--t7)"><img src="images/ibb-rubric/cover.png" alt="I-BB Framework: the three barriers the rubric measures"><span class="ph">I-BB Barrier Rubric</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Measurement</span><span class="ptag alt">Questionnaire</span></div>
+          <h3><a href="projects/ibb-rubric.html">I-BB Barrier Rubric</a></h3>
+          <p class="sum">A 15-item, scenario-based questionnaire that profiles the three I-BB barriers, administered in a 12-domain survey on Prolific.</p>
+          <div class="facts">
+            <div><span class="k">Structure</span><span>15 items, 5 per barrier</span></div>
+          </div>
+          <div class="stack"><span>Questionnaire design</span><span>Survey research</span><span>Prolific</span></div>
+          <a class="more" href="projects/ibb-rubric.html">View case study →</a>
+        </div>
+      </article>
+
+
+      <!-- Visible Consent -->
+      <article class="project" data-cat="behaviour">
+        <a class="thumb" href="projects/visible-consent.html" style="background:var(--t3)"><iframe loading="lazy" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fr4LeBEWbteBmAzb08jROEf%2FUntitled%3Fnode-id%3D1-3%26starting-point-node-id%3D1%253A3" title="Visible Consent prototype"></iframe><span class="ph">Visible Consent</span></a>
+        <div class="pbody">
+          <div class="ptags"><span class="ptag">Informed consent</span><span class="ptag alt">Interactive prototype</span></div>
+          <h3><a href="projects/visible-consent.html">Visible Consent</a></h3>
+          <p class="sum">Visible Consent has an interactive prototype with eight modules structured around individual protection and community ownership. Six modules demonstrate existing functionality, while community governance and benefit-sharing are proposed for collaborative development.</p>
+          <div class="actions"><a class="more" href="projects/visible-consent.html">View case study →</a><a class="ext" href="https://www.figma.com/proto/r4LeBEWbteBmAzb08jROEf/Untitled?node-id=1-3&amp;starting-point-node-id=1%3A3" target="_blank" rel="noopener">Try the prototype ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="framework">
+      <div>
+        <div class="eyebrow">Doctoral framework</div>
+        <h3>Intention–Behaviour Barrier (I-BB) Framework</h3>
+        <p>The I-BB Framework explains the gap between intention and behaviour through three core barriers: distance from effect (DFE), lack of knowledge or awareness (LKA) and perception of inconvenience (POI). The framework defines seven barrier configurations. For the initial validation of the framework, the dissertation focuses on the three pairwise configurations, each evaluated in its own study: DFE and LKA in online commenting (GrowthForest), DFE and POI in sedentary behaviour (BuddyMove), and LKA and POI in PET bottle recycling (PET Bottle Label Remover).</p>
+      </div>
+      <div class="fw-img"><img src="images/framework/ibb-framework.png" alt="Intention–Behaviour Barrier Framework diagram showing distance from effect, lack of awareness and perception of inconvenience, and their configurations"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Research output</div>
+        <h2>Publications &amp; patent</h2>
+      </div>
+    </div>
+
+    <div class="pubgrid">
+      <h4>Journal articles</h4>
+      <div>
+        <div class="pub">
+          <div class="title"><a href="https://doi.org/10.1177/00187208261504219" target="_blank" rel="noopener">Visual Signifiers and User Error: Quantifying Miscalibration and Ambiguity in Modern Minimalist UI Toggle Designs</a></div>
+          <div class="meta"><strong>O. Giwa</strong>, J. Y. Song, S. Kim · <em>Human Factors</em>, 2026 · <a href="https://doi.org/10.1177/00187208261504219" target="_blank" rel="noopener">doi.org/10.1177/00187208261504219</a> <span class="badge">Published</span></div>
+        </div>
+        <div class="pub">
+          <div class="title"><a href="https://doi.org/10.1145/3788875" target="_blank" rel="noopener">A Decade Later: Evolution of Real-Time Embedded Virtual Presence Systems (An HCI Perspective)</a></div>
+          <div class="meta"><strong>O. Giwa</strong>, S. Kim · <em>ACM Transactions on Embedded Computing Systems</em>, 25(2), Article 34, pp. 1–29, 2026 · <a href="https://doi.org/10.1145/3788875" target="_blank" rel="noopener">doi.org/10.1145/3788875</a> <span class="badge">Published</span></div>
+        </div>
+      </div>
+
+      <h4>Conference papers &amp; posters</h4>
+      <div>
+        <div class="pub">
+          <div class="title">A Human Factors Evaluation Framework for Telemetry-Grounded Conversational Onboarding in Autonomous Vehicles</div>
+          <div class="meta"><strong>O. Giwa</strong>, S. Kim · <em>ICEIC 2027</em>, Fukuoka, Japan <span class="badge">Accepted</span></div>
+        </div>
+        <div class="pub">
+          <div class="title">LocaSort: Source-Grounded Generation of Location-Specific Household Waste-Sorting Guides for Circular Resource Recovery</div>
+          <div class="meta"><strong>O. Giwa</strong>, S. Kim · <em>WRE 2026</em>, University of Seoul <span class="badge o">Poster</span></div>
+        </div>
+        <div class="pub">
+          <div class="title">Onboarding Conversational AI Assistant for First-Time Users of Self-Driving Cars: A Pilot Study</div>
+          <div class="meta"><strong>O. Giwa</strong>, S. Kim · <em>HCI Korea</em>, 2025</div>
+        </div>
+      </div>
+
+      <h4>Under review</h4>
+      <div>
+        <div class="pub">
+          <div class="title">Sedentary Scholars: Proximity-Aware Social Coordination for Break Opportunities in Research Environments</div>
+          <div class="meta"><strong>O. Giwa</strong> et al. · Submitted to <em>PERSUASIVE 2027</em></div>
+        </div>
+      </div>
+
+      <h4>Patent</h4>
+      <div>
+        <div class="pub">
+          <div class="title">Container Label Removal and Separation Device (용기 라벨 제거 및 분리 장치)</div>
+          <div class="meta"><strong>O. Giwa</strong>, inventor and applicant · Korean Patent Application No. 10-2026-0164238, filed Aug 31, 2026 · Published as <em>KR 10-2026-0137814 A</em>, Sep 17, 2026 · Korean Intellectual Property Office <span class="badge">Published</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>Background</h2>
+      </div>
+    </div>
+    <div class="about">
+      <div>
+        <p>My research sits at the intersection of human–computer interaction, computational social science and behaviour change. I design technological interventions that bridge the intention–behaviour gap: the gap between what people intend to do and what they actually do.</p>
+        <p>My current work spans online civility, sedentary behaviour, recycling, human–AI perceptual alignment in user interface understanding, and conversational onboarding for autonomous vehicles. I am an Integrated M.S.–Ph.D. candidate at DGIST, advised by Prof. Sunjun Kim and co-advised by Prof. Jean Y. Song (Yonsei University).</p>
+      </div>
+      <div class="edu">
+        <div class="item">
+          <div class="when">2022 – Feb 2027 (expected)</div>
+          <h4>Integrated M.S.–Ph.D., Electrical Engineering and Computer Science</h4>
+          <p>DGIST, Republic of Korea<br>Dissertation: <em>Bridging the Intention–Behaviour Gap: Designing Technological Interventions Based on the Intention–Behaviour Barrier (IBB) Framework</em></p>
+        </div>
+        <div class="item">
+          <div class="when">Sep 2016</div>
+          <h4>B.Sc., Computer Science Education</h4>
+          <p>Benson Idahosa University, Nigeria · First Class Honours, CGPA 4.65/5.00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skill">
+        <h4>Research methods</h4>
+        <div class="chips"><span>User studies</span><span>Longitudinal field deployments</span><span>Controlled experiments</span><span>Survey design</span><span>Usability evaluation</span><span>Structured literature review</span></div>
+      </div>
+      <div class="skill">
+        <h4>Statistics</h4>
+        <div class="chips"><span>GEE</span><span>Mixed-effects logistic regression</span><span>Ridge regression</span><span>Permutation tests</span><span>Non-parametric tests</span><span>Bootstrap</span></div>
+      </div>
+      <div class="skill">
+        <h4>Build</h4>
+        <div class="chips"><span>Python</span><span>Flutter</span><span>Laravel/PHP</span><span>MariaDB</span><span>Supabase</span><span>Unity/C# (VR)</span><span>LiveKit</span><span>Socket.IO</span><span>ARCore</span><span>HTML/JS</span><span>LaTeX</span><span>CAD &amp; 3D printing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Let's work together.</h2>
+        <p>Open to research collaborations.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:henriettagiwa@gmail.com"><span>Email</span><span>henriettagiwa@gmail.com</span></a>
+        <a href="https://scholar.google.com/citations?user=0jKSSDMAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span>Google Scholar</span><span>↗</span></a>
+        <a href="Osaruiyobo_Giwa_CV.pdf" target="_blank" rel="noopener"><span>Curriculum Vitae</span><span>PDF ↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Osaruiyobo Giwa</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const btns = document.querySelectorAll('#filters button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('on')); b.classList.add('on');
+    const f = b.dataset.f;
+    document.querySelectorAll('.project').forEach(p => {
+      p.classList.toggle('hide', f !== 'all' && !p.dataset.cat.split(' ').includes(f));
+    });
+  }));
+</script>
+</body>
+</html>
